@@ -1,122 +1,96 @@
 # ORM & Hibernate Fundamentals
 
-A hands-on Java project exploring Object–Relational Mapping (ORM) with **Hibernate ORM 6** and **Jakarta Persistence (JPA)**. The repository contains focused examples that demonstrate how Java entities map to relational database tables, how Hibernate manages persistence, and how to work with relationships, queries, fetching strategies, and transaction-related behavior.
+A practical Java learning repository covering **Object–Relational Mapping (ORM)** with **Hibernate ORM 6** and **Jakarta Persistence (JPA)**. It contains small, topic-focused examples for entity mapping, persistence operations, relationships, queries, fetching, caching, batching, and concurrency.
 
-> **Project type:** Learning and demonstration project  
+> **Purpose:** Hands-on learning and interview revision  
 > **Language:** Java 21  
-> **Build tool:** Apache Maven  
-> **ORM framework:** Hibernate ORM 6.6.15.Final  
+> **Build:** Apache Maven  
+> **ORM:** Hibernate ORM 6.6.15.Final  
+> **Persistence API:** Jakarta Persistence  
 > **Database:** MySQL  
-> **Persistence API:** Jakarta Persistence
+> **Author:** Premkumar V
 
-## Overview
+## What you'll learn
 
-The goal of this project is to build a practical understanding of Hibernate and ORM concepts through small, topic-focused examples. Each demo isolates a particular feature so that its behavior can be studied, executed, and compared.
-
-Topics represented in the source include:
-
-- Entity mapping and basic persistence operations (create, read, update, and delete)
-- Hibernate session management and persistence-context behavior
-- Dirty checking and flushing
-- Entity relationships, including one-to-many and many-to-many mappings
-- Cascade operations and embedded value types
-- Inheritance mapping
-- Lazy/eager fetching, fetch joins, and the N+1 select problem
-- HQL and JPQL queries, joins, and projections
-- Batch inserts
-- Optimistic and pessimistic locking
-- Hibernate SQL logging and statistics
-
-## Technology Stack
-
-| Technology | Purpose |
+| Area | Topics demonstrated |
 | --- | --- |
-| Java 21 | Application language and runtime |
-| Hibernate ORM 6.6.15.Final | ORM implementation |
-| Jakarta Persistence | Standard persistence annotations and APIs |
-| MySQL Connector/J 9.2.0 | MySQL JDBC connectivity |
-| MySQL | Relational database |
-| Apache Maven | Dependency and build management |
+| ORM foundations | Entity mapping, identifiers, CRUD, sessions, persistence context |
+| Persistence lifecycle | Transient, persistent, detached and removed states; dirty checking; flush |
+| Relationships | One-to-one, many-to-many, cascade operations and embedded values |
+| Inheritance | Entity inheritance strategies |
+| Querying | HQL, JPQL, joins, aggregate queries, pagination, native SQL and Criteria API |
+| Fetching & performance | Lazy/eager loading, fetch joins, N+1 selects and batch inserts |
+| Caching | First-level cache, second-level cache and query-cache examples |
+| Concurrency | Optimistic and pessimistic locking |
+| Projections | DTO-based query results |
 
-## Repository Structure
+## Repository structure
 
 ```text
 ORM-and-Hiberanae/
 ├── pom.xml
-├── src/
-│   └── main/
-│       ├── java/
-│       │   ├── BatchDemo/          # Batch insert examples
-│       │   ├── CascadeDemo/        # Cascade operation examples
-│       │   ├── EmbeddedDemo/       # Embeddable types and related queries
-│       │   ├── EntityRelationship/ # Entity association mappings
-│       │   ├── Fetching/            # Fetch strategies and fetch joins
-│       │   ├── HQLDemo/             # Hibernate Query Language examples
-│       │   ├── InheritanceDemo/    # Entity inheritance mapping
-│       │   ├── JPQLDemo/            # JPQL queries and joins
-│       │   ├── LockingDemo/         # Locking and DTO projection examples
-│       │   ├── ManyToMany/          # Many-to-many mapping
-│       │   ├── NPlusOne/            # N+1 query behavior
-│       │   └── org/example/         # Core entities and Hibernate utilities
-│       └── resources/
-│           └── hibernate.cfg.xml    # Persistence/database configuration
-└── README.md
+├── README.md
+└── src/main/
+    ├── java/
+    │   ├── BatchDemo/          # Batch insert examples
+    │   ├── CascadeDemo/        # Cascade operations
+    │   ├── EmbeddedDemo/       # Embeddables, Criteria API and cache examples
+    │   ├── EntityRelationship/ # One-to-one relationship
+    │   ├── Fetching/           # Fetch strategies
+    │   ├── HQLDemo/            # HQL queries
+    │   ├── InheritanceDemo/    # Inheritance mapping
+    │   ├── JPQLDemo/           # JPQL queries and fetch joins
+    │   ├── LockingDemo/        # Locking and DTO projections
+    │   ├── ManyToMany/         # Many-to-many relationship
+    │   ├── NPlusOne/           # N+1 select demonstration
+    │   └── org/example/        # Core entities and Hibernate utility
+    └── resources/
+        ├── META-INF/persistence.xml
+        └── hibernate.cfg.xml
 ```
 
-The folders are organized as learning demonstrations rather than as one production application. Refer to each package's Java classes to see its specific setup and execution entry point.
+The examples are independent learning exercises, not one production application. Check each class before running it because some demos expect particular tables or sample data.
 
 ## Prerequisites
-
-Before running the examples, install:
 
 - JDK 21
 - Apache Maven
 - MySQL Server
-- An IDE such as IntelliJ IDEA or Eclipse (optional)
+- IntelliJ IDEA, Eclipse, or another Java IDE (optional)
 
-## Setup
+## Getting started
 
-### 1. Clone the repository
+### 1. Clone
 
 ```bash
 git clone https://github.com/techpremkumar/ORM-and-Hiberanae.git
 cd ORM-and-Hiberanae
 ```
 
-### 2. Create a database
-
-Create the database used by the local configuration:
+### 2. Create a local database
 
 ```sql
 CREATE DATABASE orm_practice;
 ```
 
-### 3. Configure database credentials
+Some demos may use a different database name. Review the JDBC URL in the configuration used by that demo.
 
-Open `src/main/resources/hibernate.cfg.xml` and update the JDBC settings for your local MySQL instance.
+### 3. Configure your database credentials
 
-Example:
+Update the local values in the relevant configuration file:
 
-```xml
-<property name="jakarta.persistence.jdbc.driver"
-          value="com.mysql.cj.jdbc.Driver"/>
-<property name="jakarta.persistence.jdbc.url"
-          value="jdbc:mysql://localhost:3306/orm_practice"/>
-<property name="jakarta.persistence.jdbc.user"
-          value="YOUR_MYSQL_USERNAME"/>
-<property name="jakarta.persistence.jdbc.password"
-          value="YOUR_MYSQL_PASSWORD"/>
-```
+- `src/main/resources/hibernate.cfg.xml` for examples using the Hibernate `SessionFactory` utility.
+- `src/main/resources/META-INF/persistence.xml` for examples using Jakarta Persistence.
 
-**Security note:** Keep real database credentials out of source control. Use environment variables or a local, untracked configuration for personal credentials. Never commit passwords or production connection details.
+Replace the username and password placeholders with your local MySQL credentials. **Never commit real credentials.** Prefer environment-specific local configuration or environment variables in applications you extend from this project.
 
-### 4. Build the project
+### 4. Build
 
 ```bash
 mvn clean compile
 ```
 
-To resolve dependencies and package the project:
+Package the project:
 
 ```bash
 mvn clean package
@@ -124,46 +98,60 @@ mvn clean package
 
 ### 5. Run an example
 
-Run the relevant class from your IDE, or use Maven's exec plugin if it is configured in your local environment. Examples are individual Java classes; select the class that corresponds to the topic you want to explore.
+Run the relevant class from your IDE after configuring its database and checking its entity/table requirements. These demos are not all wired to a single application entry point.
 
-## Learning Roadmap
+## Suggested learning path
 
-A suggested order for exploring the repository:
+1. Start with entity classes, `@Entity`, `@Id`, `@GeneratedValue`, and table mapping.
+2. Practice CRUD operations and understand `Session`, `SessionFactory`, and transactions.
+3. Learn entity states, the persistence context, dirty checking, flush, and commit.
+4. Explore associations and owning-side rules for one-to-one and many-to-many mappings.
+5. Compare cascade types and embedded value objects.
+6. Write HQL and JPQL queries, joins, projections, and Criteria API queries.
+7. Investigate lazy loading, fetch joins, the N+1 problem, batching, and caching.
+8. Finish with optimistic and pessimistic locking.
 
-1. **ORM foundations:** entity classes, annotations, identifiers, and table mapping.
-2. **Persistence operations:** insert, retrieve, update, delete, session lifecycle, and transactions.
-3. **Persistence-context behavior:** dirty checking, flushing, and entity state transitions.
-4. **Relationships:** one-to-one, one-to-many, many-to-one, many-to-many, and cascade behavior.
-5. **Advanced mapping:** embedded objects and inheritance strategies.
-6. **Querying:** HQL, JPQL, joins, fetch joins, and projections.
-7. **Performance:** lazy loading, the N+1 problem, and batch processing.
-8. **Concurrency:** optimistic and pessimistic locking.
+## Important concepts
 
-## Important Notes
-
-- The repository is a collection of focused examples for learning Hibernate concepts; it is not presented as a complete production-ready application.
-- Database schema and sample data requirements may vary by demo. Review the relevant entity classes and test/demo class before running it.
-- The checked-in persistence configuration must be reviewed and configured for your own environment before execution.
-- SQL output and Hibernate statistics can help you understand the SQL generated by ORM operations.
-
-## Concepts Worth Understanding
-
-| Concept | What to investigate |
+| Concept | Key idea |
 | --- | --- |
-| Entity lifecycle | Transient, persistent, detached, and removed states |
-| Persistence context | First-level cache and identity management |
-| Dirty checking | How Hibernate detects changes to managed entities |
-| Flush vs. commit | Synchronizing in-memory changes with the database vs. completing a transaction |
-| Cascading | Propagating persistence operations across associations |
-| Fetching | Lazy and eager loading trade-offs |
-| N+1 selects | Why repeated association loading can cause excess SQL |
-| Locking | Managing concurrent updates safely |
+| ORM | Maps object-oriented models to relational tables |
+| JPA | Jakarta standard API/specification for persistence |
+| Hibernate | ORM framework and a JPA provider |
+| Persistence context | Tracks managed entities and their identity within a unit of work |
+| Dirty checking | Detects changes to managed entities and synchronizes them during flush |
+| Flush vs. commit | Flush sends pending changes to the database; commit completes the transaction |
+| Cascade | Propagates selected entity operations across associations |
+| Lazy loading | Loads an association when it is accessed, subject to session/context availability |
+| N+1 problem | An initial query is followed by many additional queries for related data |
+| Optimistic locking | Detects conflicting updates, commonly with a version field |
+| Pessimistic locking | Uses database locks to coordinate concurrent access |
+
+## Common commands
+
+```bash
+# Compile source
+mvn clean compile
+
+# Run the Maven test lifecycle
+mvn test
+
+# Create the packaged build
+mvn clean package
+```
+
+## Notes
+
+- Configure the correct database before running a demo.
+- SQL output is useful for understanding the statements generated by Hibernate.
+- Do not assume every example shares the same schema or sample data.
+- This repository is intended for education and experimentation; review mappings, transaction boundaries, and configuration before reusing code in a production service.
 
 ## Author
 
 **Premkumar V**  
-GitHub: [@techpremkumar](https://github.com/techpremkumar)
+[GitHub](https://github.com/techpremkumar)
 
 ---
 
-If you are learning Hibernate, use the examples as a companion: run one topic at a time, inspect the generated SQL, and experiment with the mapping or query to observe how the persistence provider behaves.
+If you are learning Hibernate, run one example at a time, inspect the generated SQL, and change the mapping or query to understand the effect.
