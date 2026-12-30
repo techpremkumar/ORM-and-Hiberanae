@@ -1,34 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
-             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
-             version="3.0">
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/orm_practice</property>
+        <property name="hibernate.connection.username">YOUR_MYSQL_USERNAME</property>
+        <property name="hibernate.connection.password">YOUR_MYSQL_PASSWORD</property>
 
-    <persistence-unit name="orm-practice">
-        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
 
-        <class>org.example.Customer</class>
-        <class>org.example.Order</class>
-
-        <properties>
-            <property name="jakarta.persistence.jdbc.driver"
-                      value="com.mysql.cj.jdbc.Driver"/>
-
-            <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:mysql://localhost:3306/orm_practice"/>
-
-            <!-- Replace these placeholders with local database credentials.
-                 Do not commit real credentials to version control. -->
-            <property name="jakarta.persistence.jdbc.user"
-                      value="YOUR_MYSQL_USERNAME"/>
-
-            <property name="jakarta.persistence.jdbc.password"
-                      value="YOUR_MYSQL_PASSWORD"/>
-
-            <property name="hibernate.show_sql" value="true"/>
-            <property name="hibernate.format_sql" value="true"/>
-            <property name="hibernate.generate_statistics"
-                      value="true"/>
-        </properties>
-    </persistence-unit>
-</persistence>
+        <mapping class="org.example.Customer"/>
+        <mapping class="org.example.Order"/>
+    </session-factory>
+</hibernate-configuration>
